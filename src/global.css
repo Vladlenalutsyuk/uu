@@ -1,0 +1,398 @@
+/* Базовые вещи */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+
+/* Общий контейнер страницы */
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-title {
+  margin-bottom: 32px;
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+
+/* Шапка */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #222;
+}
+
+.header__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header__logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.2s ease;
+}
+
+.header__logo:hover {
+  color: #f5c518;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__link {
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.header__link:hover {
+  background: #1f1f1f;
+  color: #ffffff;
+}
+
+.header__link--active {
+  background: #270caf;
+  color: #ffffff;
+}
+
+
+/* Секции на главной */
+
+.movie-carousel {
+  position: relative;
+  margin-bottom: 36px;
+  border-radius: 24px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.movie-carousel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0.78) 55%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+}
+
+.movie-carousel__overlay {
+  position: relative;
+  z-index: 2;
+  padding: 28px 22px 22px;
+}
+
+.movie-carousel__title {
+  margin-bottom: 18px;
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.movie-carousel__list {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.movie-carousel__list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.movie-carousel__list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+
+/* Фоны категорий */
+
+.movie-carousel--movies {
+  background-image: url('/images/movies-bg.jpg');
+}
+
+.movie-carousel--series {
+  background-image: url('/images/series-bg.jpg');
+}
+
+.movie-carousel--cartoons {
+  background-image: url('/images/cartoons-bg.jpg');
+}
+
+
+/* Карточки */
+
+.movie-card {
+  min-width: 170px;
+  max-width: 170px;
+  text-decoration: none;
+  color: #ffffff;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.movie-card__image {
+  width: 170px;
+  height: 255px;
+  object-fit: cover;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.movie-card__title {
+  margin-top: 12px;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.movie-card__date {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #cfcfcf;
+}
+
+.movie-card__rating {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f5c518;
+}
+
+
+/* Избранное */
+
+.favorites-page {
+  padding: 20px;
+}
+
+.favorites-page__title {
+  margin-bottom: 20px;
+}
+
+.favorites-page__empty {
+  color: #aaaaaa;
+}
+
+.favorites-page__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+
+/* Страница фильма */
+
+.movie-details {
+  min-height: calc(100vh - 80px);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.movie-details__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.movie-details__image {
+  width: 100%;
+  max-width: 320px;
+  display: block;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.movie-details__content {
+  max-width: 760px;
+  padding-top: 12px;
+}
+
+.movie-details__category {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #f5c518;
+}
+
+.movie-details__title {
+  margin: 0 0 18px;
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.movie-details__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 22px;
+  color: #d7d7d7;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.movie-details__overview {
+  margin-top: 24px;
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #f2f2f2;
+}
+
+
+/* Кнопка избранного */
+
+.favorite-button {
+  margin-top: 8px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.favorite-button:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.favorite-button--movies {
+  background: #e63946;
+  color: #ffffff;
+}
+
+.favorite-button--series {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.favorite-button--cartoons {
+  background: #f5c518;
+  color: #111111;
+}
+
+
+/* Разница по категориям на детальной странице */
+
+.movie-details--movies {
+  background-color: #1a1a2e;
+}
+
+.movie-details--series {
+  background-color: #3c0b34;
+}
+
+.movie-details--cartoons {
+  background-color: #bdb01f;
+}
+
+.movie-details--movies .movie-details__title {
+  font-family: Georgia, serif;
+}
+
+.movie-details--series .movie-details__title {
+  font-family: Arial, sans-serif;
+}
+
+.movie-details--cartoons .movie-details__title {
+  font-family: 'Comic Sans MS', cursive;
+}
+
+
+/* Планшеты и телефоны */
+
+@media (max-width: 900px) {
+  .movie-details__container {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-details__image {
+    max-width: 280px;
+  }
+
+  .movie-details__title {
+    font-size: 36px;
+  }
+
+  .movie-details__overview {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
